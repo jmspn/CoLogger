@@ -17,7 +17,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <Link to="/dashboard" className="sidebar-brand">
-        CoLogger
+        cologger.
       </Link>
 
       <nav className="sidebar-nav" aria-label="Main">

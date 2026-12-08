@@ -45,7 +45,7 @@ export default function LoginPage() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="login-title">
-        <p className="auth-brand">CoLogger</p>
+        <p className="auth-brand">cologger.</p>
         <h1 id="login-title">Log in</h1>
         <p className="muted">Organize and track your personal collections.</p>
 

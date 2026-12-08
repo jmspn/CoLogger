@@ -2,8 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext.jsx'
 import { GuestOnly, HomeRedirect, RequireAuth } from './auth/RouteGuards.jsx'
 
-import LoginPage from './components/pages/LoginPage.jsx'
-import RegisterPage from './components/pages/RegisterPage.jsx'
+import AuthPage from './components/pages/AuthPage.jsx'
 import DashboardPage from './components/pages/DashboardPage.jsx'
 import CollectionsPage from './components/pages/CollectionsPage.jsx'
 import CollectionDetailsPage from './components/pages/CollectionDetailsPage.jsx'
@@ -27,9 +26,9 @@ export default function App() {
 
           {/* Only for visitors who are not logged in. */}
           <Route element={<GuestOnly />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-          </Route>
+            <Route path="/login" element={<AuthPage />} />
+            <Route path="/register" element={<AuthPage />} />
+           </Route>
 
           {/* Everything else requires a login. */}
           <Route element={<RequireAuth />}>
