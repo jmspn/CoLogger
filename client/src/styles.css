@@ -176,22 +176,16 @@ img {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-2);
-  background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
+  background: #000000;
+  border-right: none;
 }
 
 .sidebar-brand {
   padding: 0 var(--space-2);
   font-size: 24px;
   font-weight: bold;
-  color: var(--color-primary);
+  color: #ffffff;
   text-decoration: none;
-}
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
 }
 
 .sidebar-nav a {
@@ -201,36 +195,36 @@ img {
   min-height: var(--control-height);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-small);
-  color: var(--color-text);
+  color: #ffffff;
   font-weight: bold;
   text-decoration: none;
 }
 
 .sidebar-nav a:hover {
-  background: var(--color-subtle);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-nav a.active {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  box-shadow: inset 4px 0 0 var(--color-primary);
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  box-shadow: inset 4px 0 0 #ffffff;
 }
 
 .logout-button {
   margin-top: auto;
   min-height: var(--control-height);
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius-small);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: transparent;
+  color: #ffffff;
   font: inherit;
   font-weight: bold;
   cursor: pointer;
 }
 
 .logout-button:hover {
-  background: var(--color-subtle);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .main-area {
