@@ -452,6 +452,7 @@ export async function getDashboard() {
     totalCollections: db.collections.filter((c) => c.userId === user.id).length,
     totalItems: items.length,
     totalFavorites: items.filter((item) => item.isFavorite).length,
+    totalSpent: items.reduce((sum, item) => sum + Number(item.purchasePrice || 0), 0),
     recentItems: [...items].sort(newestFirst).slice(0, 6).map((item) => presentItem(db, item)),
   }
 }

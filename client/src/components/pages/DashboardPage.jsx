@@ -10,6 +10,7 @@ import { useAuth } from '../../auth/AuthContext.jsx'
 import { useResource } from '../../hooks/useResource.js'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue.js'
 import { setFavoriteInList, useFavoriteToggle } from '../../hooks/useFavoriteToggle.js'
+import { formatMoney } from '../../lib/format.js'
 
 // Everything on this page comes from GET /api/dashboard (totals counted by the
 // database, newest items) and, while searching, from the item search endpoint.
@@ -84,11 +85,12 @@ export default function DashboardPage() {
         </StatusMessage>
       ) : (
         <>
-          <section className="summary-grid" aria-label="Totals">
-            <SummaryCard label="Total Collections" value={stats.totalCollections} to="/collections" />
-            <SummaryCard label="Total Items" value={stats.totalItems} />
-            <SummaryCard label="Favorites" value={stats.totalFavorites} />
-          </section>
+        <section className="summary-grid" aria-label="Totals">
+          <SummaryCard label="Total Collections" value={stats.totalCollections} to="/collections" />
+          <SummaryCard label="Total Items" value={stats.totalItems} />
+          <SummaryCard label="Favorites" value={stats.totalFavorites} to="/favorites" />
+          <SummaryCard label="Overall Spent" value={formatMoney(stats.totalSpent, 'PHP')} />
+         </section>
 
           <section className="page-section" aria-labelledby="recent-items-title">
             <h2 id="recent-items-title">Recent Items</h2>

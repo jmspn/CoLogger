@@ -139,7 +139,8 @@ export async function stats(pool, userId) {
     `SELECT
        (SELECT count(*)::int FROM collections WHERE user_id = $1) AS total_collections,
        count(i.id)::int AS total_items,
-       count(i.id) FILTER (WHERE i.is_favorite)::int AS total_favorites
+       count(i.id) FILTER (WHERE i.is_favorite)::int AS total_favorites,
+       COALESCE(SUM(i.purchase_price), 0) AS total_spent
      FROM items i
      JOIN collections c ON c.id = i.collection_id
      WHERE c.user_id = $1`,
@@ -150,5 +151,6 @@ export async function stats(pool, userId) {
     totalCollections: row.total_collections,
     totalItems: row.total_items,
     totalFavorites: row.total_favorites,
+    totalSpent: Number(row.total_spent) || 0,
   }
 }

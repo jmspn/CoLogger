@@ -1,9 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { LayoutDashboard, FolderOpen, Heart } from 'lucide-react'
 import { useAuth } from '../../auth/AuthContext.jsx'
-
-// Main navigation. NavLink marks the current section with aria-current="page"
-// (and the .active class for styling). On screens narrower than 768px the CSS
-// turns this vertical sidebar into a compact bar across the top of the page.
 
 export default function Sidebar() {
   const { logout } = useAuth()
@@ -21,9 +18,18 @@ export default function Sidebar() {
       </Link>
 
       <nav className="sidebar-nav" aria-label="Main">
-        <NavLink to="/dashboard">Dashboard</NavLink>
-        <NavLink to="/collections">Collections</NavLink>
-        <NavLink to="/favorites">Favorites</NavLink>
+        <NavLink to="/dashboard">
+          <LayoutDashboard size={18} strokeWidth={1} />
+          Dashboard 
+        </NavLink>
+        <NavLink to="/collections">
+          <FolderOpen size={18} strokeWidth={1} />
+          Collections
+        </NavLink>
+        <NavLink to="/favorites">
+          <Heart size={18} strokeWidth={1} />
+          Favorites
+        </NavLink>
       </nav>
 
       <button type="button" className="logout-button" onClick={handleLogout}>
